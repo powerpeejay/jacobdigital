@@ -1,0 +1,126 @@
+/* entwurf.css — die fünf Beispiel-Websites im Vorschaufenster.
+   Jede Seite ist ein Container; --u ist 1 % ihrer Breite (hochkant entsprechend größer). */
+@font-face { font-family: 'Bricolage Grotesque'; src: url('../fonts/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Fraunces';   src: url('../fonts/fraunces.woff2') format('woff2');   font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Figtree';    src: url('../fonts/figtree.woff2') format('woff2');    font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('../fonts/newsreader.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Syne';       src: url('../fonts/syne.woff2') format('woff2');       font-weight: 400 800; font-display: swap; }
+
+.site { position: absolute; inset: 0; container-type: size; overflow: hidden; background: var(--bg); color: var(--ink); }
+.site__in { --u: 1cqw; position: absolute; inset: 0; font-size: calc(1.35 * var(--u)); line-height: 1.4; overflow: hidden; }
+.site p, .site b { margin: 0; max-width: none; }
+.site b { font-weight: 700; }
+.site em, .site i { font-style: normal; }
+.site em { display: inline-block; background: var(--ink); color: var(--on); padding: calc(.9 * var(--u)) calc(1.6 * var(--u)); font-weight: 600; white-space: nowrap; }
+.site .s-photo { overflow: hidden; }
+.site .s-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.site .s-top { display: flex; align-items: center; gap: calc(2.4 * var(--u)); }
+.site .s-name { line-height: .86; }
+.site .s-name span { display: inline-block; }
+
+/* Handwerk */
+.site--handwerk { font-family: 'Bricolage Grotesque', sans-serif; }
+.site--handwerk .site__in { display: flex; flex-direction: column; padding: calc(2 * var(--u)) calc(2.4 * var(--u)) 0; }
+.site--handwerk .s-top b { margin-right: auto; }
+.site--handwerk .s-name { --max: 17; --min: 9; font-weight: 800; letter-spacing: -.055em; padding: calc(1.6 * var(--u)) 0 calc(2.4 * var(--u)); }
+.site--handwerk .s-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 64fr 36fr; gap: calc(2.8 * var(--u)); }
+.site--handwerk .s-photo { margin-left: calc(-2.4 * var(--u)); min-height: 0; }
+.site--handwerk .s-side { display: flex; flex-direction: column; align-items: flex-start; gap: calc(1.4 * var(--u)); }
+.site--handwerk .s-small { margin-top: auto; }
+.site--handwerk .s-side em { margin-bottom: calc(2.4 * var(--u)); }
+.site--handwerk .s-claim { font-size: calc(3.5 * var(--u)); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
+
+/* Gastronomie */
+.site--gastro { font-family: 'Fraunces', serif; }
+.site--gastro .site__in { display: flex; flex-direction: column; }
+.site--gastro .s-photo { position: absolute; inset: 0 -14% 0 26%; }
+.site--gastro .s-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 1%, transparent 44%), linear-gradient(to bottom, var(--bg), transparent 26%); }
+.site--gastro .s-photo img { object-position: 60% 40%; }
+.site--gastro .s-top, .site--gastro .s-hero, .site--gastro .s-menu { position: relative; }
+.site--gastro .s-top { padding: calc(2 * var(--u)) calc(3 * var(--u)); }
+.site--gastro .s-top em { margin-left: auto; }
+.site--gastro .s-hero { margin: auto calc(3 * var(--u)) calc(3 * var(--u)); width: 62%; }
+.site--gastro .s-name { --max: 11.5; --min: 7; font-weight: 380; letter-spacing: -.045em; padding-bottom: .16em; }
+.site--gastro .s-claim { font-size: calc(2.1 * var(--u)); line-height: 1.25; max-width: 15em; }
+.site--gastro .s-menu { background: var(--bg); display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(2 * var(--u)); padding: calc(2 * var(--u)) calc(3 * var(--u)); }
+.site--gastro .s-menu p { opacity: .8; }
+
+/* Praxis */
+.site--praxis { font-family: 'Figtree', sans-serif; }
+.site--praxis .site__in { display: grid; grid-template-columns: 58fr 42fr; }
+.site--praxis .s-left { display: flex; flex-direction: column; justify-content: space-between; padding: calc(2.4 * var(--u)) calc(3 * var(--u)); min-width: 0; }
+.site--praxis .s-name { --max: 8.4; --min: 6; font-weight: 600; letter-spacing: -.05em; line-height: .95; padding-bottom: .14em; }
+.site--praxis .s-claim { font-size: calc(2.3 * var(--u)); line-height: 1.25; }
+.site--praxis .s-photo { min-height: 0; border-radius: calc(4 * var(--u)) 0 0 calc(4 * var(--u)); }
+.site--praxis .s-book { background: #fff; border-radius: calc(1.6 * var(--u)); padding: calc(1.8 * var(--u)); display: grid; gap: calc(1.2 * var(--u)); justify-items: start; width: 86%; }
+.site--praxis .s-book div { display: flex; gap: calc(.8 * var(--u)); }
+.site--praxis .s-book i { background: var(--bg); padding: calc(.7 * var(--u)) calc(1.3 * var(--u)); border-radius: calc(.8 * var(--u)); font-weight: 600; white-space: nowrap; }
+.site--praxis .s-book i.on { outline: calc(.2 * var(--u)) solid var(--ink); }
+.site--praxis em { border-radius: calc(.8 * var(--u)); }
+
+/* Beratung */
+.site--beratung { font-family: 'Newsreader', serif; }
+.site--beratung .site__in { padding: calc(2.4 * var(--u)) calc(3 * var(--u)); display: flex; flex-direction: column; font-size: calc(1.5 * var(--u)); }
+.site--beratung .s-photo { position: absolute; inset: 0 0 0 34%; mix-blend-mode: multiply; }
+.site--beratung .s-photo img { object-position: 0 40%; }
+.site--beratung .s-top, .site--beratung .s-name, .site--beratung .s-claim, .site--beratung .s-cols { position: relative; }
+.site--beratung .s-name { --max: 12; --min: 7.5; width: 78%; font-weight: 300; letter-spacing: -.055em; margin-top: calc(5 * var(--u)); padding-bottom: .16em; }
+.site--beratung .s-claim { font-size: calc(2.6 * var(--u)); line-height: 1.15; max-width: 11em; letter-spacing: -.01em; }
+.site--beratung .s-cols { margin: auto calc(-3 * var(--u)) calc(-2.4 * var(--u)); padding: calc(1.8 * var(--u)) calc(3 * var(--u)) calc(2.2 * var(--u)); background: var(--ink); color: var(--bg); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(3 * var(--u)); }
+
+/* Handel */
+.site--handel { font-family: 'Syne', sans-serif; }
+.site--handel .site__in { padding: calc(2.2 * var(--u)) calc(2.6 * var(--u)); display: flex; flex-direction: column; }
+.site--handel .s-photo { position: absolute; inset: 25% 0 0 18%; }
+.site--handel .s-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--bg), transparent 30%), linear-gradient(to bottom, var(--bg), transparent 14%); }
+.site--handel .s-photo img { object-position: 60% 20%; }
+.site--handel .s-top, .site--handel .s-name, .site--handel .s-shop { position: relative; }
+.site--handel .s-top em { margin-left: auto; }
+.site--handel .s-name { --max: 17; --min: 9; font-weight: 800; letter-spacing: -.05em; margin-top: calc(3 * var(--u)); padding-bottom: .12em; }
+.site--handel .s-shop { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: calc(3 * var(--u)); }
+.site--handel .s-claim { font-size: calc(2.2 * var(--u)); font-weight: 600; line-height: 1.2; max-width: 13em; }
+.site--handel .s-item { background: var(--ink); color: var(--on); padding: calc(1.6 * var(--u)); display: grid; gap: calc(.4 * var(--u)); min-width: calc(24 * var(--u)); }
+.site--handel .s-item em { background: var(--on); color: var(--ink); margin-top: calc(1 * var(--u)); text-align: center; }
+
+/* ---- Hochformat (Handy-Ansicht und schmale Bildschirme) ---- */
+@container (max-aspect-ratio: 1.15) {
+  .site__in { --u: 2.5cqw; }
+  .site .s-top span:not(:first-of-type) { display: none; }
+
+  .site--handwerk .s-top b, .site--handwerk .s-small { display: none; }
+  .site--handwerk .s-top { justify-content: space-between; }
+  .site--handwerk .s-name { --max: 21; --min: 15; }
+  .site--handwerk .s-main { display: flex; flex-direction: column-reverse; gap: calc(1.6 * var(--u)); }
+  .site--handwerk .s-photo { flex: 1; margin-inline: calc(-2.4 * var(--u)); }
+  .site--handwerk .s-side em { display: none; }
+
+  .site--gastro .s-hero { width: auto; margin: auto calc(3 * var(--u)) calc(2 * var(--u)); }
+  .site--gastro .s-name { --max: 23; --min: 15; }
+  .site--gastro .s-photo { inset: 0 0 32%; }
+  .site--gastro .s-photo::after { background: linear-gradient(to top, var(--bg) 2%, transparent 55%), linear-gradient(to bottom, var(--bg), transparent 26%); }
+  .site--gastro .s-photo img { object-position: 57% 50%; }
+  .site--gastro .s-menu { grid-template-columns: 1fr 1fr; }
+  .site--gastro .s-menu div:first-child, .site--gastro .s-menu div:last-child { display: none; }
+
+  .site--praxis .site__in { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .site--praxis .s-photo { order: -1; border-radius: 0 0 calc(4 * var(--u)) calc(4 * var(--u)); }
+  .site--praxis .s-left { gap: calc(1.6 * var(--u)); }
+  .site--praxis .s-top { display: none; }
+  .site--praxis .s-name { --max: 15; --min: 13; }
+  .site--praxis .s-book { width: 100%; }
+
+  .site--beratung .s-photo { inset: 26% 0 0 20%; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+  .site--beratung .s-name { --max: 22; --min: 17; width: 100%; margin-top: calc(3 * var(--u)); }
+  .site--beratung .s-cols { grid-template-columns: 1fr; }
+  .site--beratung .s-cols div:not(:first-child) { display: none; }
+
+  .site--handel .s-name { --max: 22; --min: 14; }
+  .site--handel .s-photo img { object-position: 74% 50%; }
+  .site--handel .s-shop { flex-direction: column; align-items: stretch; gap: calc(1.4 * var(--u)); }
+  .site--handel .s-photo { inset: 21% 0 0; }
+  .site--handel .s-claim { display: none; }
+}
+/* sehr flache Hochformat-Fenster: Nebensachen weg */
+@container (min-aspect-ratio: 0.8) and (max-aspect-ratio: 1.15) {
+  .site--praxis .s-book em, .site--handel .s-item, .site--gastro .s-claim { display: none; }
+}
