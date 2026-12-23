@@ -7,7 +7,7 @@ Website für [jacobdigital.de](https://jacobdigital.de) — Beratung für Websit
 - Vanilla HTML, CSS, JavaScript — kein Framework, kein Build-Tool
 - Selbst gehostete Fonts (Outfit Bold, Inter Regular)
 - WebGL-Shader als Hero-Hintergrund
-- Formspree für das Kontaktformular
+- Kontaktformular über eigenen n8n-Webhook (Workflow „Website — Kontaktformular jacobdigital“, Deploy-Skript in `clauden8n`)
 
 ## Struktur
 

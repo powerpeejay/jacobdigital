@@ -553,11 +553,9 @@
           <p>Schreiben Sie mir, was Sie vorhaben oder was gerade nervt. Ich antworte persönlich, in der Regel innerhalb von 24 Stunden. Das Erstgespräch kostet nichts.</p>
           <p><a class="link" href="mailto:peter@jacobdigital.de">peter@jacobdigital.de</a></p>
         </div>
-        <form class="form" id="kontakt-form" action="https://formspree.io/f/mgoppydg" method="POST">
-          <input type="hidden" name="_language" value="de" />
-          <input type="hidden" name="_subject" value="Neue Kontaktanfrage – Jacob Digital" />
+        <form class="form" id="kontakt-form" action="https://powerpeejay.synology.me/webhook/jacobdigital-kontakt-56efdf436df95eab" method="POST">
           <input type="hidden" name="entwurf" id="entwurf" value="" disabled />
-          <input type="text" name="_gotcha" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="text" name="website" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="attach" id="attach" hidden>
             <div class="attach__thumb" id="attach-thumb" aria-hidden="true"></div>
@@ -568,9 +566,9 @@
             </div>
           </div>
 
-          <div class="form__field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
-          <div class="form__field"><label for="email">E-Mail-Adresse</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
-          <div class="form__field"><label for="message">Nachricht</label><textarea id="message" name="message" rows="4" required></textarea></div>
+          <div class="form__field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="120" required /></div>
+          <div class="form__field"><label for="kontakt-weg">E-Mail oder Telefon</label><input type="text" id="kontakt-weg" name="kontakt" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="160" aria-describedby="form-status" required /></div>
+          <div class="form__field"><label for="message">Nachricht</label><textarea id="message" name="nachricht" rows="4" maxlength="3800" required></textarea></div>
           <button type="submit" class="btn" id="submit">Nachricht senden</button>
           <p class="form__note">Ihre Daten nutze ich nur, um Ihre Anfrage zu beantworten. Mehr dazu im <a class="link" href="datenschutz.html">Datenschutz</a>.</p>
           <p class="form__status" id="form-status" role="status"></p>
