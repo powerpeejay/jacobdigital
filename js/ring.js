@@ -111,55 +111,70 @@ window.JDRing = (function () {
     const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
     if (!gl) return null;
 
-    const prog = gl.createProgram();
-    for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        console.warn('Ring-Shader:', gl.getShaderInfoLog(s));
-        return null;
-      }
-      gl.attachShader(prog, s);
-    }
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-    gl.useProgram(prog);
-
-    const NU = 420, NV = 56;
-    const uv = new Float32Array((NU + 1) * (NV + 1) * 2);
-    const idx = new Uint16Array(NU * NV * 6);
-    let k = 0;
-    for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) { uv[k++] = i / NU; uv[k++] = j / NV; }
-    k = 0;
-    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
-      const a = i * (NV + 1) + j, b = a + NV + 1;
-      idx[k++] = a; idx[k++] = b; idx[k++] = a + 1;
-      idx[k++] = b; idx[k++] = b + 1; idx[k++] = a + 1;
-    }
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'aUV');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.DEPTH_TEST);
-    gl.clearColor(0, 0, 0, 0);
-
     const U = {};
-    ['uRes', 'uCenter', 'uR', 'uFlow', 'uRot', 'uFill', 'uGhost', 'uTone'].forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
+    let count = 0;
+    function setup() {
+      const prog = gl.createProgram();
+      for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.warn('Ring-Shader:', gl.getShaderInfoLog(s));
+          return false;
+        }
+        gl.attachShader(prog, s);
+      }
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+      gl.useProgram(prog);
+
+      const NU = 420, NV = 56;
+      const uv = new Float32Array((NU + 1) * (NV + 1) * 2);
+      const idx = new Uint16Array(NU * NV * 6);
+      let k = 0;
+      for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) { uv[k++] = i / NU; uv[k++] = j / NV; }
+      k = 0;
+      for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+        const a = i * (NV + 1) + j, b = a + NV + 1;
+        idx[k++] = a; idx[k++] = b; idx[k++] = a + 1;
+        idx[k++] = b; idx[k++] = b + 1; idx[k++] = a + 1;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'aUV');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(0, 0, 0, 0);
+
+      ['uRes', 'uCenter', 'uR', 'uFlow', 'uRot', 'uFill', 'uGhost', 'uTone'].forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
+      count = idx.length;
+      return true;
+    }
+    if (!setup()) return null;
 
     let w = 0, h = 0, lost = false;
-    canvas.addEventListener('webglcontextlost', () => { lost = true; canvas.style.visibility = 'hidden'; });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; canvas.style.opacity = 0; });
+    /* iOS verwirft Grafikspeicher von Hintergrund-Tabs: danach neu aufbauen */
+    canvas.addEventListener('webglcontextrestored', () => {
+      if (!setup()) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      lost = false; canvas.style.opacity = '';
+    });
 
     return {
       get w() { return w; },
       get h() { return h; },
       resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         w = canvas.clientWidth; h = canvas.clientHeight;
-        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+        /* bis 3x auf kleinen Displays (iPhone), sonst höchstens 2x */
+        const dpr = Math.min(window.devicePixelRatio || 1, Math.max(2, Math.min(3, Math.sqrt(3e6 / (w * h || 1)))));
+        const W = Math.round(w * dpr), H = Math.round(h * dpr);
+        if (canvas.width === W && canvas.height === H) return;
+        canvas.width = W; canvas.height = H;
         gl.viewport(0, 0, canvas.width, canvas.height);
       },
       draw(o) {
@@ -173,7 +188,7 @@ window.JDRing = (function () {
         gl.uniform1f(U.uFill, o.fill === undefined ? 1 : o.fill);
         gl.uniform1f(U.uGhost, o.ghost || 0);
         gl.uniform1f(U.uTone, o.tone || 0);
-        gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+        gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
       }
     };
   };

@@ -9,6 +9,10 @@
   const span = (p, a, b) => clamp((p - a) / (b - a));
   const lerp = (a, b, t) => a + (b - a) * t;
   const smooth = t => t * t * (3 - 2 * t);
+  /* Annäherung pro Zeit statt pro Bild: gleich schnell bei 30, 60 und 120 Hz */
+  let dt = 16.7;
+  const ease = rate => 1 - Math.pow(1 - rate, dt / 16.7);
+  const coarse = matchMedia('(pointer: coarse)');
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   /* ==========================================================
@@ -25,6 +29,8 @@
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && header.classList.contains('is-open')) { menu(false); burger.focus(); }
   });
+  /* iOS zeigt :active nur, wenn irgendwo ein Touch-Listener sitzt */
+  document.addEventListener('touchstart', () => {}, { passive: true });
   matchMedia('(min-width: 901px)').addEventListener('change', () => menu(false));
 
   let lastY = scrollY;
@@ -50,7 +56,8 @@
     go(t);
     history.replaceState(null, '', a.getAttribute('href'));
     /* Fokus mitnehmen, damit Tastatur und Screenreader am Ziel weitermachen */
-    const f = t.id === 'probe' ? $('firma') : t.querySelector('h1, h2');
+    /* Am Handy nicht ins Feld: die Tastatur würde den Entwurf verdecken */
+    const f = t.id === 'probe' ? $(coarse.matches ? 'probe-title' : 'firma') : t.querySelector('h1, h2');
     if (f) { if (f.id !== 'firma') f.tabIndex = -1; f.focus({ preventScroll: true }); }
   });
 
@@ -66,13 +73,12 @@
      ========================================================== */
   const stage = $('stage'), hero = $('hero'), probe = $('probe-section'), probeIn = $('probe-inner');
   const heroRing = window.JDRing($('ring-hero'));
-  let actionsEnd = 0, lastW = 0, pinned = false, pos = 0, tx = 0, ty = 0, mx = 0, my = 0;
+  let actionsEnd = 0, lastW = 0, roomy = false, pinned = false, pos = 0, tx = 0, ty = 0, mx = 0, my = 0;
   const born = performance.now();
 
   function layout() {
-    /* Bildschirmtastatur verkleinert manche Browserfenster: dann nichts umbauen */
-    const typing = innerWidth === lastW && document.activeElement && document.activeElement.matches('input, textarea');
-    const roomy = typing ? root.classList.contains('pin') : innerHeight >= 600;
+    /* Am Handy ändern Tastatur und Browserleiste nur die Höhe: dann nichts umbauen */
+    if (innerWidth !== lastW || !coarse.matches) roomy = innerHeight >= 600;
     lastW = innerWidth;
     pinned = !!heroRing && !reduced.matches && roomy;
     root.classList.toggle('pin', pinned);
@@ -80,6 +86,8 @@
       probe.style.clipPath = ''; probeIn.style.transform = '';
       hero.style.cssText = ''; probe.style.pointerEvents = '';
     }
+    /* Sprungziel: angeheftet per CSS, sonst der echte Anfang des Entwurfs */
+    $('probe').style.cssText = pinned ? '' : `top:${probe.offsetTop}px;bottom:auto`;
     const act = hero.querySelector('.hero__actions');
     actionsEnd = act.offsetTop + act.offsetHeight;
     if (heroRing) heroRing.resize();
@@ -87,7 +95,7 @@
   }
   let dirty = true;
 
-  const progress = () => clamp((scrollY - stage.offsetTop) / Math.max(1, stage.offsetHeight - innerHeight));
+  const progress = () => clamp((scrollY - stage.offsetTop) / Math.max(1, stage.offsetHeight - $('stage-inner').offsetHeight));
 
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
@@ -102,19 +110,19 @@
 
   function drawHero(now) {
     if (!heroRing) return;
-    const w = heroRing.w, h = heroRing.h, narrow = w <= 900;
+    const w = heroRing.w, h = heroRing.h, vh = Math.min(h, hero.offsetHeight), narrow = w <= 900 && vh > w * 0.6, flat = w <= 960 && vh < 480;
     const target = pinned ? progress() : 0;
-    pos += (target - pos) * 0.16;
+    pos += (target - pos) * ease(0.16);
     if (Math.abs(target - pos) < 0.0004) pos = target;
-    tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
+    tx += (mx - tx) * ease(0.05); ty += (my - ty) * ease(0.05);
 
     const zoom = smooth(span(pos, 0.04, 0.56));
-    const r0 = narrow ? Math.min(w * 0.36, h * 0.2) : Math.min(w * 0.255, h * 0.4);
-    const r1 = Math.hypot(w, h) / 2 / 0.68;
+    const r0 = narrow ? Math.min(w * 0.36, vh * 0.2) : Math.min(w * 0.255, vh * (flat ? 0.33 : 0.4));
+    const r1 = Math.hypot(w / 2, h - vh / 2) / 0.68;
     const r = r0 * Math.pow(r1 / r0, zoom);
     const move = smooth(span(pos, 0.02, 0.34));
-    const cx = lerp(narrow ? w * 0.6 : w * 0.79, w / 2, move);
-    const cy = lerp(narrow ? Math.max(h * 0.79, actionsEnd + r0 * 1.27 + 14) : h * 0.52, h / 2, move);
+    const cx = lerp(narrow ? w * 0.6 : w * (flat ? 0.9 : 0.79), w / 2, move);
+    const cy = lerp(narrow ? Math.max(vh * 0.79, actionsEnd + r0 * 1.27 + 14) : vh * 0.52, vh / 2, move);
     const tilt = 1 - smooth(span(pos, 0.03, 0.32));
     const t = reduced.matches ? 0 : (now - born) / 1000;
     const ax = (-0.42 + ty * 0.22) * tilt, ay = (0.5 + tx * 0.35) * tilt;
@@ -127,7 +135,7 @@
       probe.style.clipPath = done ? 'none' : `circle(${(r * open * Math.cos(ax) * Math.cos(ay)).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
       probe.style.pointerEvents = zoom > 0.9 ? '' : 'none';
       const s = lerp(0.42, 1, smooth(span(pos, 0.08, 0.58)));
-      probeIn.style.transform = done ? 'none' : `translate(${((cx - w / 2)).toFixed(1)}px, ${((cy - h / 2)).toFixed(1)}px) scale(${s.toFixed(4)})`;
+      probeIn.style.transform = done ? 'none' : `translate(${((cx - w / 2)).toFixed(1)}px, ${((cy - vh / 2)).toFixed(1)}px) scale(${s.toFixed(4)})`;
       const out = span(pos, 0.03, 0.2);
       hero.style.opacity = 1 - out;
       hero.style.transform = `translateX(${(-out * w * 0.07).toFixed(1)}px)`;
@@ -170,7 +178,8 @@
   $('branchen').addEventListener('change', e => {
     state.branche = e.target.value; state.farbe = 0;
     swatches(); E.show(screen, state, true); describe();
-    e.target.parentElement.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
+    const chip = e.target.parentElement, row = chip.parentElement;
+    row.scrollTo({ left: chip.offsetLeft - row.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: reduced.matches ? 'auto' : 'smooth' });
   });
   $('farben').addEventListener('change', e => { state.farbe = +e.target.value; E.show(screen, state, true); describe(); });
   firma.addEventListener('input', () => { state.name = firma.value.trim().replace(/\s+/g, ' '); E.rename(screen, state); describe(); });
@@ -180,7 +189,7 @@
     frame.classList.toggle('is-phone', e.target.value === 'handy');
     E.show(screen, state, false);
     const to = frame.getBoundingClientRect().width;
-    if (!reduced.matches) frame.animate([{ transform: `scaleX(${from / to})`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (!reduced.matches) frame.animate([{ transform: `scaleX(${from / to})`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
   });
   new ResizeObserver(() => { [...screen.children].forEach(E.fit); }).observe(screen);
   swatches(); E.show(screen, state, false); describe();
@@ -197,7 +206,7 @@
   }
   $('attach-remove').addEventListener('click', () => {
     $('attach').hidden = true; $('entwurf').disabled = true; $('entwurf').value = '';
-    $('name').focus();
+    if (coarse.matches) { $('kontakt-title').tabIndex = -1; $('kontakt-title').focus({ preventScroll: true }); } else $('name').focus();
   });
 
   /* ==========================================================
@@ -263,7 +272,7 @@
 
   function reveal(el, from = 'translateY(10px)') {
     el.classList.remove('is-off');
-    if (!reduced.matches) el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (!reduced.matches) el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
   }
 
   async function play(i) {
@@ -286,7 +295,8 @@
       const fly = document.createElement('span');
       fly.className = 'flyer'; fly.textContent = marks[k].textContent;
       flowStage.append(fly);
-      const x0 = a.left - base.left, y0 = a.top - base.top, x1 = b.left - base.left, y1 = b.top - base.top;
+      /* umbrochene Stellen beginnen am rechten Rand: im Bild halten */
+      const x0 = Math.min(a.left - base.left, base.width - fly.offsetWidth), y0 = a.top - base.top, x1 = Math.min(b.left - base.left, base.width - fly.offsetWidth), y1 = b.top - base.top;
       const lift = Math.min(70, Math.abs(x1 - x0) * 0.12 + 14);
       fly.animate([
         { transform: `translate(${x0}px, ${y0}px)`, color: '#0A0A0A' },
@@ -316,7 +326,8 @@
   const flowSeen = new IntersectionObserver(es => {
     if (es[0].isIntersecting) { flowSeen.disconnect(); if (!run) play(0); }
   }, { threshold: 0.35 });
-  flowSeen.observe(flowStage);
+  /* Untereinander: erst starten, wenn auch das Ziel der Daten im Bild ist */
+  flowSeen.observe(innerWidth <= 900 ? record : flowStage);
 
   /* ==========================================================
      Vorgehen: der Ring schließt sich über vier Phasen
@@ -330,7 +341,7 @@
     const mid = innerWidth <= 900 ? innerHeight * 0.68 : innerHeight * 0.5;
     if (b.bottom < -innerHeight || b.top > innerHeight * 2) return;
     const goal = clamp((mid - first.top) / Math.max(1, last.top + last.height * 0.62 - first.top));
-    fill += (goal - fill) * (reduced.matches ? 1 : 0.12);
+    fill += (goal - fill) * (reduced.matches ? 1 : ease(0.12));
     const n = clamp(Math.floor((mid - first.top) / first.height), 0, names.length - 1);
     if (n !== phase) {
       phase = n; nowEl.textContent = names[n];
@@ -361,7 +372,9 @@
   const visible = new Set();
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
   [stage, $('vorgehen'), $('kontakt')].forEach(x => io.observe(x));
+  let last = 0;
   function frameLoop(now) {
+    dt = Math.min(100, now - last); last = now;
     if (visible.has('stage') || dirty) drawHero(now);
     if (visible.has('vorgehen')) drawProcess(now);
     if (visible.has('kontakt')) drawContact(now);
