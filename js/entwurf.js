@@ -15,7 +15,7 @@ window.JDEntwurf = (function () {
         <div class="s-top"><b>Meisterbetrieb</b><span>Arbeiten</span><span>Werkstatt</span><em>Angebot anfragen</em></div>
         <div class="s-name" data-name></div>
         <div class="s-main">
-          <div class="s-photo"><img src="img/handwerk.webp" alt="" /></div>
+          <div class="s-photo"><img src="img/handwerk.webp" srcset="img/handwerk-klein.webp 1000w, img/handwerk.webp 1500w" sizes="(max-width: 900px) 75vw, 60vw" alt="" /></div>
           <div class="s-side"><p class="s-claim">Nach Maß gebaut. Für Jahrzehnte gemacht.</p><p class="s-small">Küchen, Treppen und Möbel aus massivem Holz. Aufmaß und Entwurf sind bei uns inklusive.</p><em>Aufmaß vereinbaren</em></div>
         </div>`
     },
@@ -27,7 +27,7 @@ window.JDEntwurf = (function () {
         { n: 'Moos',      bg: '#26351B', ink: '#EEF3C8', on: '#26351B' }
       ],
       html: `
-        <div class="s-photo"><img src="img/gastro.webp" alt="" /></div>
+        <div class="s-photo"><img src="img/gastro.webp" srcset="img/gastro-klein.webp 1000w, img/gastro.webp 1600w" sizes="(max-width: 900px) 75vw, 60vw" alt="" /></div>
         <div class="s-top"><span>Karte</span><span>Abende</span><span>Anfahrt</span><em>Tisch reservieren</em></div>
         <div class="s-hero"><div class="s-name" data-name></div><p class="s-claim">Abendküche mit dem, was die Region gerade hergibt.</p></div>
         <div class="s-menu">
@@ -50,7 +50,7 @@ window.JDEntwurf = (function () {
           <div><div class="s-name" data-name></div><p class="s-claim">Hier nimmt sich jemand Zeit für Sie.</p></div>
           <div class="s-book"><b>Nächste freie Termine</b><div><i>Di 9:40</i><i class="on">Mi 14:20</i><i>Do 8:00</i></div><em>Termin buchen</em></div>
         </div>
-        <div class="s-photo"><img src="img/praxis.webp" alt="" /></div>`
+        <div class="s-photo"><img src="img/praxis.webp" srcset="img/praxis-klein.webp 700w, img/praxis.webp 1000w" sizes="(max-width: 900px) 75vw, 60vw" alt="" /></div>`
     },
     beratung: {
       label: 'Beratung', name: 'Nord & Partner', font: 'Newsreader',
@@ -74,7 +74,7 @@ window.JDEntwurf = (function () {
         { n: 'Flieder', bg: '#08060D', ink: '#CDB4FF', on: '#08060D' }
       ],
       html: `
-        <div class="s-photo"><img src="img/handel.webp" alt="" /></div>
+        <div class="s-photo"><img src="img/handel.webp" srcset="img/handel-klein.webp 1000w, img/handel.webp 1500w" sizes="(max-width: 900px) 75vw, 60vw" alt="" /></div>
         <div class="s-top"><span>Laden</span><span>Abo</span><span>Hochzeiten</span><em>Warenkorb (2)</em></div>
         <div class="s-name" data-name></div>
         <div class="s-shop"><p class="s-claim">Heute früh vom Großmarkt, heute Abend auf Ihrem Tisch.</p>

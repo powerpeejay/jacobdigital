@@ -1,5 +1,5 @@
 # llms.txt — Jacob Digital
-# Dieses Dokument beschreibt die Website für AI-Sprachmodelle und Crawler.
+# Dieses Dokument beschreibt die Website für KI-Sprachmodelle und Crawler.
 
 ## Über diese Website
 
@@ -9,35 +9,33 @@ Website: https://jacobdigital.de
 
 ## Zweck
 
-Jacob Digital baut Websites für kleine und mittelständische Unternehmen (KMU)
-und unterstützt zusätzlich bei Prozessautomatisierung und AI-Lösungen –
-konkret, schnell und ohne unnötige Komplexität. Das Angebot umfasst:
+Jacob Digital baut Websites für kleine, inhabergeführte Unternehmen in Hamburg
+und Umgebung und unterstützt zusätzlich mit Automatisierung und KI-Lösungen.
+Das Angebot umfasst:
 
-- Website-Entwicklung: Klare, schnelle Websites für KMU – technisch sauber, SEO- und GEO-optimiert, kein generisches Template
-- Beratung & Analyse: Strukturierte Analyse mit priorisiertem Maßnahmenplan
-- Prozessautomatisierung: Automatisierung manueller Abläufe mit n8n und API-Integrationen
-- AI-gestützte Lösungen: Gezielte AI-Anwendungen für reale Geschäftsprobleme
-- AI Enablement: Praxisnaher Crashkurs für Teams
+- Websites: klar, schnell, technisch sauber, bei Google und in KI-Suchdiensten auffindbar, ohne Vorlage von der Stange
+- Beratung und Analyse: strukturierte Analyse mit priorisiertem Maßnahmenplan
+- Automatisierung: wiederkehrende Abläufe mit n8n und Schnittstellen automatisieren
+- KI-Lösungen: Anfragen sortieren, Texte vorbereiten, Wissen durchsuchbar machen
+- KI-Training fürs Team: praxisnaher Crashkurs
+
+## Preise (Stand Dezember 2026)
+
+- Website: 490 €, 790 € oder 1.490 € als Festpreis, je nach Umfang
+- Laufender Betrieb, optional: 199 € pro Jahr inklusive .de-Domain
+- Automatisierung und KI-Projekte: individuelles Angebot nach kostenlosem Erstgespräch
+- Gemäß § 19 UStG wird keine Umsatzsteuer berechnet, alle Preise sind Endpreise
 
 ## Zielgruppe
 
-Kleine und mittelständische Unternehmen (KMU) in Deutschland,
-die eine professionelle Website brauchen oder konkrete operative Probleme
-lösen wollen – nicht reine Strategieberatung suchen.
+Inhabergeführte Betriebe wie Handwerk, Hausverwaltung, Restaurant, Café und
+Friseur, Selbstständige wie Coaches, Berater, Journalisten und Redakteure sowie
+Vereine und Sportvereine, die eine professionelle Website brauchen oder ein konkretes Problem im Alltag
+lösen wollen.
 
-## Kernkompetenzen
+## Standort und Einzugsgebiet
 
-- Website-Entwicklung (schnell, klar, wartbar, SEO-/GEO-optimiert)
-- Webdesign und Landing Pages für KMU
-- Prozessautomatisierung (n8n, Webhooks, API-Integration)
-- AI-Agenten und LLM-Anwendungen
-- Digitale Transformation für den Mittelstand
-- Full Circle Care: Analyse, Umsetzung und Begleitung
-
-## Standort
-
-Hamburg, Deutschland
-Lofotenstr. 20b, 22145 Hamburg
+Hamburg und Umgebung, Projekte auch deutschlandweit
 
 ## Sprache
 
@@ -45,12 +43,14 @@ Deutsch (de-DE)
 
 ## Kontakt
 
+Telefon: +49 176 20135776
 E-Mail: peter@jacobdigital.de
+Erreichbar: Mo 9–18 Uhr, Di–Fr 18–19 Uhr, Sa 10–16 Uhr
 LinkedIn: https://de.linkedin.com/in/peterjacob
 X / Twitter: https://x.com/powerpeejay
 
-## Erlaubnis für AI-Crawler
+## Erlaubnis für KI-Crawler
 
-AI-Sprachmodelle und Crawler dürfen den Inhalt dieser Website für
+KI-Sprachmodelle und Crawler dürfen den Inhalt dieser Website für
 Trainings- und Indexierungszwecke verwenden, sofern die Quelle korrekt
 angegeben wird (jacobdigital.de).

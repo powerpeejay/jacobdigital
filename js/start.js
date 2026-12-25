@@ -15,6 +15,18 @@
   const coarse = matchMedia('(pointer: coarse)');
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
+  /* Zählt nur, dass etwas passiert ist. Eingaben werden nie mitgeschickt. */
+  const counted = new Set();
+  function count(name, once) {
+    if (once && counted.has(name)) return;
+    counted.add(name);
+    try { window.umami && window.umami.track(name); } catch (err) { /* Zählen darf nie stören */ }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) count(a.protocol === 'tel:' ? 'Telefon geklickt' : 'E-Mail geklickt');
+  });
+
   /* ==========================================================
      Navigation
      ========================================================== */
@@ -183,6 +195,7 @@
   });
   $('farben').addEventListener('change', e => { state.farbe = +e.target.value; E.show(screen, state, true); describe(); });
   firma.addEventListener('input', () => { state.name = firma.value.trim().replace(/\s+/g, ' '); E.rename(screen, state); describe(); });
+  probe.addEventListener('change', () => count('Entwurf ausprobiert', true));
   firma.addEventListener('keydown', e => { if (e.key === 'Enter') firma.blur(); });
   document.querySelector('.choice--device').addEventListener('change', e => {
     const from = frame.getBoundingClientRect().width;
@@ -431,6 +444,7 @@
       const answer = await res.json().catch(() => null) || {};
       if (res.ok && answer.ok === true) {
         form.classList.add('is-sent');
+        count('Anfrage gesendet');
         status.textContent = 'Ihre Nachricht ist angekommen. Ich melde mich in der Regel innerhalb von 24 Stunden.';
         return;
       }
