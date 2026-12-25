@@ -1,0 +1,112 @@
+/* ============================================================
+   Jacob Digital, Preisseite (/website-kosten)
+   Baut auf start.css auf. Die Ringe zeigen den Umfang der Pakete.
+   ============================================================ */
+
+/* --- Einstieg ----------------------------------------------- */
+.cost { padding: 8.5rem var(--gutter) var(--space-section); }
+.cost__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
+.cost__title { font: 700 clamp(2.9rem, 6.6vw, 6.6rem)/.98 var(--font-headline); letter-spacing: -.045em; text-wrap: balance; }
+.cost__text { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; max-width: 32em; padding-bottom: .4rem; text-wrap: pretty; }
+
+/* --- Pakete ------------------------------------------------- */
+.packs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr auto; gap: 0 clamp(.75rem, 1.4vw, 1.5rem); margin-top: clamp(3rem, 6vw, 5.5rem); }
+/* Gemeinsame Zeilen: Preise, Texte und Listen beginnen in allen Karten auf gleicher Höhe */
+.pack { position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; padding: clamp(1.5rem, 2.4vw, 2.5rem); border-radius: 10px; background: var(--color-surface); }
+.pack--main { margin-block: -1.5rem; padding-block: calc(clamp(1.5rem, 2.4vw, 2.5rem) + 1.5rem); background: var(--color-blue); box-shadow: 0 2px 4px rgba(4, 30, 74, .16), 0 40px 60px -34px rgba(4, 30, 74, .5); }
+.pack__name { font: 600 1.5rem/1.1 var(--font-headline); letter-spacing: -.02em; }
+.pack__tip { font-size: .9375rem; line-height: 1.4; font-weight: 600; margin-top: .3rem; }
+.pack__ring { position: absolute; top: clamp(1.25rem, 2vw, 2rem); right: clamp(1.25rem, 2vw, 2rem); width: clamp(5rem, 7.2vw, 7.75rem); height: auto; }
+.pack--main .pack__ring { top: calc(clamp(1.25rem, 2vw, 2rem) + 1.5rem); }
+.pack__price { margin-top: clamp(3.25rem, 4.9vw, 5.25rem); font: 700 clamp(3.4rem, 5.6vw, 5.5rem)/.9 var(--font-headline); letter-spacing: -.05em; white-space: nowrap; }
+.pack--main .pack__price { color: var(--color-white); }
+.pack__once { font-size: .9375rem; line-height: 1.5; margin-top: .6rem; }
+.pack__for { margin: 1.25rem 0 1.5rem; line-height: 1.55; text-wrap: pretty; }
+.pack ul { list-style: none; margin-bottom: 2rem; border-top: 1px solid var(--color-light); }
+.pack li { padding: .6rem 0; line-height: 1.45; border-bottom: 1px solid var(--color-light); }
+.pack--main ul, .pack--main li { border-color: rgba(10, 10, 10, .28); }
+.pack li strong { font-weight: 600; }
+.pack .btn { align-self: end; }
+.cost__note { max-width: 52em; margin-top: clamp(3.25rem, 5vw, 4.5rem); color: var(--color-slate); }
+.cost__note + .cost__note { margin-top: .9rem; }
+.cost__note strong { color: var(--color-black); font-weight: 600; }
+
+/* --- Laufender Betrieb -------------------------------------- */
+.run { background: var(--color-surface); }
+.run__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 6vw, 6rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+.host { background: var(--color-black); color: var(--color-white); border-radius: 10px; padding: clamp(1.5rem, 2.8vw, 2.75rem); }
+.run h3 { font: 600 clamp(1.5rem, 2.2vw, 2.1rem)/1.1 var(--font-headline); letter-spacing: -.025em; }
+.host__price { margin: 1.5rem 0 1.25rem; font: 700 clamp(3.4rem, 5.6vw, 5.5rem)/.9 var(--font-headline); letter-spacing: -.05em; }
+.host__price span { display: block; margin-top: .7rem; font: 400 1.0625rem/1.4 var(--font-body); letter-spacing: 0; color: var(--color-light); }
+.host ul { list-style: none; border-top: 1px solid #39404A; }
+.host li { padding: .55rem 0; line-height: 1.5; border-bottom: 1px solid #39404A; }
+.host p:last-child { margin-top: 1.25rem; font-size: .9375rem; line-height: 1.6; color: var(--color-light); }
+.care > p { color: var(--color-slate); margin-top: .75rem; max-width: 34em; }
+.care__list { list-style: none; margin-top: 1.75rem; border-top: 2px solid var(--color-black); }
+.care__list li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: .5rem 1.5rem; padding: 1.4rem 0; border-bottom: 2px solid var(--color-black); }
+.care h4 { font: 600 1.25rem/1.2 var(--font-headline); letter-spacing: -.02em; }
+.care h4 span { display: block; margin-top: .3rem; font: 600 .9375rem/1.4 var(--font-body); letter-spacing: 0; color: var(--color-slate); }
+.care__price { font: 700 2.25rem/1 var(--font-headline); letter-spacing: -.04em; }
+.care__price span { font: 400 1rem/1 var(--font-body); letter-spacing: 0; color: var(--color-slate); }
+.care__what { margin-top: .6rem; line-height: 1.55; }
+.run__terms { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2.5rem, 6vw, 6rem); margin-top: clamp(2.5rem, 4vw, 4rem); }
+.run__terms p { color: var(--color-slate); max-width: 38em; }
+.run__terms strong { color: var(--color-black); font-weight: 600; }
+
+/* --- Zusatzleistungen --------------------------------------- */
+.extra__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem clamp(2rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.extra h3 { font: 600 1.4rem/1.2 var(--font-headline); letter-spacing: -.02em; padding-bottom: .9rem; border-bottom: 2px solid var(--color-black); }
+.extra dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; padding: .75rem 0; line-height: 1.4; border-bottom: 1px solid var(--color-light); }
+.extra dd { flex: none; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.extra dd span { display: block; font-size: .875rem; font-weight: 400; color: var(--color-slate); }
+
+/* --- Nicht dabei -------------------------------------------- */
+.not { background: var(--color-black); color: var(--color-white); }
+.not :focus-visible { outline-color: var(--color-white); }
+.not__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+.not__text p { margin-top: 1.5rem; max-width: 30em; color: var(--color-light); }
+.not ul { list-style: none; border-top: 1px solid #39404A; }
+.not li { padding: .85rem 0; font: 500 clamp(1.15rem, 1.7vw, 1.55rem)/1.3 var(--font-headline); letter-spacing: -.015em; border-bottom: 1px solid #39404A; }
+
+/* --- Ablauf ------------------------------------------------- */
+.phases { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.phases li { border-top: 2px solid var(--color-black); padding-top: 1.25rem; }
+.phases h3 { font: 700 clamp(1.5rem, 2.3vw, 2.2rem)/1.05 var(--font-headline); letter-spacing: -.03em; margin-bottom: .75rem; }
+.phases p { color: var(--color-slate); line-height: 1.6; }
+.phases__time { margin-top: clamp(2.5rem, 4vw, 3.5rem); font-size: clamp(1.0625rem, 1.35vw, 1.3rem); line-height: 1.6; max-width: 34em; text-wrap: pretty; }
+
+/* --- Fragen: gleiche Bausteine wie die Leistungen ----------- */
+.ask { background: var(--color-surface); }
+.ask .services__list h3 { font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.25; letter-spacing: -.02em; }
+.ask .services__list p { padding: 0 3rem 1.75rem 0; color: var(--color-slate); max-width: 40em; }
+.ask summary::after { width: 1.5rem; height: 1.5rem; border-width: .34rem; }
+
+/* --- Schluss ------------------------------------------------ */
+.contact--plain .contact__inner { padding-bottom: var(--space-section); }
+.contact--plain .contact__text .title { font-size: clamp(2.6rem, 6vw, 6rem); line-height: .96; }
+.legal { padding: 2.5rem var(--gutter) 0; }
+.legal p { max-width: 62em; font-size: .9375rem; line-height: 1.6; color: var(--color-slate); }
+
+@media (max-width: 1100px) {
+  .pack__ring { width: 5rem; }
+  .extra__grid { grid-template-columns: 1fr 1fr; }
+  .phases { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .cost { padding-top: 6.25rem; }
+  .cost__head, .run__grid, .run__terms, .not__grid { grid-template-columns: minmax(0, 1fr); }
+  .cost__title { font-size: clamp(2.7rem, 12.4vw, 5rem); }
+  .packs { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1rem; margin-top: 2rem; }
+  .pack { grid-row: auto; grid-template-rows: none; padding: 1.5rem; }
+  .pack--main { order: -1; margin-block: 0; padding-block: 1.5rem; }
+  .pack__ring, .pack--main .pack__ring { top: 1.25rem; right: 1.25rem; width: 5.75rem; }
+  .pack__price { margin-top: 2.5rem; font-size: 3.75rem; }
+  .pack .btn { width: 100%; }
+  .cost__note { margin-top: 2rem; }
+}
+@media (max-width: 600px) {
+  .extra__grid, .phases { grid-template-columns: minmax(0, 1fr); }
+  .phases { gap: 1.75rem; }
+  .care__list li { grid-template-columns: minmax(0, 1fr); }
+  .ask .services__list p { padding-right: 0; }
+}

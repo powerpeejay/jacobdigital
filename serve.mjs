@@ -36,6 +36,11 @@ const server = http.createServer((req, res) => {
     urlPath = '/index.html';
   }
 
+  // Wie GitHub Pages: /website-kosten liefert website-kosten.html
+  if (!path.extname(urlPath) && fs.existsSync(path.join(__dirname, urlPath + '.html'))) {
+    urlPath += '.html';
+  }
+
   const filePath = path.join(__dirname, urlPath);
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';

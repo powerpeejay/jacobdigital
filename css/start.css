@@ -249,6 +249,12 @@ fieldset { border: 0; min-width: 0; }
   .services__body { grid-template-columns: 1fr; gap: 1rem; }
 }
 
+/* Sieben Menüpunkte passen hier nur enger gesetzt in eine Zeile */
+@media (min-width: 901px) and (max-width: 1020px) {
+  .nav { gap: .85rem; font-size: .9063rem; white-space: nowrap; }
+  .nav .btn { padding-inline: .9rem; font-size: .875rem; }
+}
+
 @media (max-width: 900px) {
   .header { height: 4.25rem; }
   .header__logo img { height: 2.7rem; }

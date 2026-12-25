@@ -21,8 +21,12 @@ Das Angebot umfasst:
 
 ## Preise (Stand Dezember 2026)
 
-- Website: 490 €, 790 € oder 1.490 € als Festpreis, je nach Umfang
+- Alle Preise im Überblick: https://jacobdigital.de/website-kosten
+- Paket START, 490 €: 1 bis 3 Seiten, 1 Korrekturschleife
+- Paket BUSINESS, 790 €: bis 6 Seiten, individuelles Design, CMS, 2 Korrekturschleifen
+- Paket PRO, 1.490 €: bis 12 Seiten, Blog, strukturierte Daten, 3 Korrekturschleifen
 - Laufender Betrieb, optional: 199 € pro Jahr inklusive .de-Domain
+- Betreuung mit Änderungszeit, optional: 149 €, 349 € oder 649 € pro Jahr
 - Automatisierung und KI-Projekte: individuelles Angebot nach kostenlosem Erstgespräch
 - Gemäß § 19 UStG wird keine Umsatzsteuer berechnet, alle Preise sind Endpreise
 
